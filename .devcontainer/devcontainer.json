@@ -1,0 +1,17 @@
+{
+  "name": "Probot AWS Lambda",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26-bookworm",
+  "remoteUser": "node",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/workspace",
+  "mounts": [
+    "source=${devcontainerId}-node-modules,target=/workspace/node_modules,type=volume"
+  ],
+  "postCreateCommand": "sudo chown \"$(id -u):$(id -g)\" node_modules && npm ci",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "Probot"
+    }
+  }
+}
