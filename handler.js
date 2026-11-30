@@ -1,10 +1,10 @@
-const {
+import {
   createLambdaFunction,
   createProbot,
-} = require("@probot/adapter-aws-lambda-serverless");
+} from "@probot/adapter-aws-lambda-serverless";
 
-const appFn = require("./");
+import appFn from "./app.js";
 
-module.exports.webhooks = createLambdaFunction(appFn, {
+export const webhooks = createLambdaFunction(appFn, {
   probot: createProbot(),
 });
