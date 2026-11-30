@@ -4,6 +4,7 @@
   "private": true,
   "description": "Probot & AWS Lambda example",
   "main": "app.js",
+  "type": "module",
   "scripts": {
     "start": "node start.js ./app.js",
     "test": "node test.js"
